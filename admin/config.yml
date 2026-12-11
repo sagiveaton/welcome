@@ -1,0 +1,223 @@
+backend:
+  name: github
+  repo: sagiveaton/welcome
+  branch: main
+
+local_backend: true
+publish_mode: editorial_workflow
+
+media_folder: images
+public_folder: images
+
+site_url: https://sagiveaton.github.io/welcome
+display_url: https://sagiveaton.github.io/welcome
+
+collections:
+  - name: pages
+    label: עמודים
+    files:
+      - name: home
+        label: עמוד הבית
+        file: content.json
+        format: json
+        fields:
+          - label: פרטי האתר
+            name: site
+            widget: object
+            fields:
+              - { label: כותרת לשונית הדפדפן, name: title, widget: string }
+              - { label: תיאור לחיפוש בגוגל, name: description, widget: text }
+              - { label: שם בעברית, name: brandName, widget: string }
+              - { label: שם באנגלית, name: brandEnglish, widget: string }
+              - label: תפריט
+                name: navigation
+                widget: list
+                field: { label: פריט, name: item, widget: string }
+          - label: חלק עליון
+            name: hero
+            widget: object
+            fields:
+              - label: כותרת
+                name: titleLines
+                widget: list
+                field: { label: שורה, name: line, widget: string }
+              - { label: תת-כותרת, name: subtitle, widget: text }
+              - { label: כפתור ראשי, name: primaryButton, widget: string }
+              - { label: כפתור משני, name: secondaryButton, widget: string }
+              - { label: טקסט למועדונים, name: clubPrompt, widget: string }
+              - { label: קישור למועדונים, name: clubLinkText, widget: string }
+              - { label: תמונה, name: image, widget: image }
+              - { label: תיאור תמונה, name: imageAlt, widget: string }
+              - { label: שם בלוח, name: boardName, widget: string }
+              - { label: מועדון בלוח, name: boardClub, widget: string }
+              - { label: משקל בלוח, name: boardWeight, widget: string }
+              - { label: תוצאה בלוח, name: boardVerdict, widget: string }
+          - label: הישגים
+            name: credentials
+            widget: list
+            field: { label: הישג, name: item, widget: string }
+          - label: עליי
+            name: about
+            widget: object
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - label: פסקאות
+                name: paragraphs
+                widget: list
+                field: { label: פסקה, name: paragraph, widget: text }
+              - { label: תמונה, name: image, widget: image }
+              - { label: תיאור תמונה, name: imageAlt, widget: string }
+              - { label: כיתוב לתמונה, name: imageCaption, widget: string }
+              - label: תחומי עבודה
+                name: focus
+                widget: list
+                field: { label: תחום, name: item, widget: string }
+          - label: סרטונים ופוסטים
+            name: media
+            widget: object
+            summary: "{{fields.title}}"
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - { label: הקדמה, name: intro, widget: text, required: false }
+              - label: תוכן מוטמע
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: כותרת, name: title, widget: string, required: false }
+                  - label: סוג
+                    name: type
+                    widget: select
+                    options:
+                      - { label: YouTube, value: youtube }
+                      - { label: Instagram, value: instagram }
+                  - label: קישור לסרטון או לפוסט
+                    name: url
+                    widget: string
+                    pattern:
+                      - "^https?://"
+                      - יש להזין קישור מלא המתחיל ב-https
+          - label: ניתוח חינם
+            name: freeAnalysis
+            widget: object
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - { label: תיאור, name: body, widget: text }
+              - { label: טקסט כפתור, name: button, widget: string }
+              - { label: הודעת שגיאה, name: error, widget: string }
+              - { label: טקסט הסבר, name: hint, widget: string }
+              - { label: כותרת הוראות צילום, name: instructionsTitle, widget: string }
+              - label: הוראות צילום
+                name: instructions
+                widget: list
+                field: { label: הוראה, name: item, widget: string }
+          - label: תוכניות ומחירים
+            name: programs
+            widget: object
+            fields:
+              - label: כותרת
+                name: titleLines
+                widget: list
+                field: { label: שורה, name: line, widget: string }
+              - { label: הקדמה, name: intro, widget: text }
+              - { label: כותרת מקומות מייסדים, name: foundersTitle, widget: string }
+              - { label: טקסט מקומות מייסדים, name: foundersBody, widget: text }
+              - { label: כפתור מקומות מייסדים, name: foundersButton, widget: string }
+              - label: מסלולים
+                name: plans
+                widget: list
+                summary: "{{fields.title}} — {{fields.price}}"
+                fields:
+                  - label: מזהה
+                    name: id
+                    widget: select
+                    options:
+                      - { label: תוכנית כללית, value: general }
+                      - { label: ליווי מלא, value: full }
+                  - { label: מספר על הצלחת, name: plate, widget: string }
+                  - { label: סוג, name: kind, widget: string }
+                  - { label: שם המסלול, name: title, widget: string }
+                  - { label: תיאור, name: description, widget: text }
+                  - { label: מחיר, name: price, widget: string }
+                  - { label: תקופה, name: period, widget: string }
+                  - label: מה כולל המסלול
+                    name: features
+                    widget: list
+                    field: { label: שורה, name: item, widget: string }
+                  - { label: כפתור הרשמה, name: button, widget: string }
+              - { label: כותרת טבלת השוואה, name: comparisonTitle, widget: string }
+              - { label: כותרת תוכנית כללית, name: comparisonGeneral, widget: string }
+              - { label: כותרת ליווי מלא, name: comparisonFull, widget: string }
+              - label: שורות השוואה
+                name: comparison
+                widget: list
+                summary: "{{fields.feature}}"
+                fields:
+                  - { label: מאפיין, name: feature, widget: string }
+                  - { label: תוכנית כללית, name: general, widget: string }
+                  - { label: ליווי מלא, name: full, widget: string }
+              - { label: הערה קטנה, name: finePrint, widget: text }
+          - label: איך מתחילים
+            name: steps
+            widget: object
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - label: שלבים
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: כותרת, name: title, widget: string }
+                  - { label: הסבר, name: body, widget: text }
+          - label: מועדונים
+            name: clubs
+            widget: object
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - { label: הקדמה, name: intro, widget: text }
+              - label: שירותים
+                name: services
+                widget: list
+                field: { label: שירות, name: item, widget: string }
+              - { label: כותרת סדנה, name: workshopTitle, widget: string }
+              - { label: תיאור סדנה, name: workshopBody, widget: text }
+              - { label: תגית סדנה, name: workshopTag, widget: string }
+              - { label: כפתור טופס, name: formButton, widget: string }
+              - { label: תמונה, name: image, widget: image }
+              - { label: תיאור תמונה, name: imageAlt, widget: string }
+          - label: שאלות נפוצות
+            name: faq
+            widget: object
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - label: שאלות ותשובות
+                name: items
+                widget: list
+                summary: "{{fields.question}}"
+                fields:
+                  - { label: שאלה, name: question, widget: string }
+                  - { label: תשובה, name: answer, widget: text }
+          - label: יצירת קשר
+            name: contact
+            widget: object
+            fields:
+              - label: כותרת
+                name: titleLines
+                widget: list
+                field: { label: שורה, name: line, widget: string }
+              - { label: הקדמה, name: body, widget: text }
+              - { label: טקסט וואטסאפ, name: whatsappLabel, widget: string }
+              - { label: שם באינסטגרם, name: instagramLabel, widget: string }
+              - { label: קישור אינסטגרם, name: instagramUrl, widget: string }
+              - { label: אימייל, name: email, widget: string }
+              - { label: כותרת תחתונה, name: footer, widget: string }
+          - label: הגדרות טפסים ותשלום
+            name: settings
+            widget: object
+            fields:
+              - { label: טלפון בפורמט בינלאומי, name: phone, widget: string }
+              - { label: טלפון לתצוגה, name: phoneDisplay, widget: string }
+              - { label: קישור ליומן, name: calendarUrl, widget: string, required: false }
+              - { label: תשלום לתוכנית כללית, name: generalPaymentUrl, widget: string, required: false }
+              - { label: תשלום לליווי מלא, name: fullPaymentUrl, widget: string, required: false }
+              - { label: תשלום למייסדים, name: founderPaymentUrl, widget: string, required: false }

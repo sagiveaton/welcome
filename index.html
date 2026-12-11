@@ -70,6 +70,7 @@ p{margin:0 0 1em}
 .hero-copy{padding:150px 28px 80px 0;padding-inline-start:max(28px,calc((100vw - var(--wrap))/2 + 28px));display:flex;flex-direction:column;justify-content:center}
 .hero h1{font-size:clamp(84px,12.5vw,176px);line-height:.82;margin-bottom:28px}
 .hero h1 span{display:block}
+.programs .head h2 span,.contact h2 span{display:block}
 .hero-sub{font-size:20px;max-width:30ch;color:#dfe8ff;margin-bottom:34px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-photo{position:relative;background:var(--singlet)}
@@ -104,6 +105,15 @@ section{padding:120px 0;scroll-margin-top:20px}
 .about p{font-size:18px;max-width:52ch}
 .about .focus{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
 .about .focus li{border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px}
+
+/* CMS-managed media */
+.media{background:var(--paper);border-top:1px solid var(--rule)}
+.media .head{align-items:start}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.media-card{min-width:0}
+.media-card h3{font-size:36px;margin-bottom:14px}
+.media-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:var(--ink)}
+.media-card .instagram-media{min-width:100%!important;width:100%!important}
 
 /* programs */
 .programs{background:var(--paper);border-top:1px solid var(--rule)}
@@ -315,7 +325,7 @@ dialog::backdrop{background:#0c1526b8}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">שגיב איטון<small>SAGIV EATON</small></a>
+    <a class="brand" href="#top"><span class="brand-name">שגיב איטון</span><small>SAGIV EATON</small></a>
     <nav aria-label="ניווט ראשי">
       <a href="#about">עליי</a>
       <a href="#programs">תוכניות</a>
@@ -336,7 +346,7 @@ dialog::backdrop{background:#0c1526b8}
           <a class="btn btn-wa" href="#free">ניתוח סרטון חינם</a>
           <a class="btn btn-line" href="#programs">לתוכניות ולמחירים</a>
         </div>
-        <p class="hero-club">בעלי מועדון קרוספיט? <a href="#clubs">סדנת הנפה ראשונה ללא עלות</a></p>
+        <p class="hero-club"><span class="prompt">בעלי מועדון קרוספיט?</span> <a href="#clubs">סדנת הנפה ראשונה ללא עלות</a></p>
       </div>
       <div class="hero-photo">
         <img src="images/hero-snatch.jpg" alt="שגיב איטון בתנוחת מספריים מתחת למוט בתחרות" width="1000" height="1501">
@@ -369,12 +379,24 @@ dialog::backdrop{background:#0c1526b8}
       </figure>
       <div>
         <h2>אני שגיב איטון.</h2>
-        <p>ספורטאי תחרותי ואלוף ישראל בהרמת משקולות אולימפית. אני מתחרה בארץ ובחו״ל, ובמקביל צברתי ניסיון בהדרכת קבוצות ובאימונים אישיים.</p>
-        <p>המטרה שלי היא לעזור לכם להבין את הטכניקה שלכם, לזהות מה מעכב אתכם ולהתקדם בעזרת תוכנית ברורה ומשוב מדויק.</p>
+        <div class="about-copy">
+          <p>ספורטאי תחרותי ואלוף ישראל בהרמת משקולות אולימפית. אני מתחרה בארץ ובחו״ל, ובמקביל צברתי ניסיון בהדרכת קבוצות ובאימונים אישיים.</p>
+          <p>המטרה שלי היא לעזור לכם להבין את הטכניקה שלכם, לזהות מה מעכב אתכם ולהתקדם בעזרת תוכנית ברורה ומשוב מדויק.</p>
+        </div>
         <ul class="focus" aria-label="תחומי עבודה">
           <li>הנפה</li><li>קלין ודחיקה</li><li>תרגילי עזר</li><li>ניתוח וידאו</li><li>תכנון עומסים</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="media" id="media" hidden>
+    <div class="wrap">
+      <div class="head">
+        <h2>מהאימונים</h2>
+        <p class="lede">סרטונים ופוסטים אחרונים.</p>
+      </div>
+      <div class="media-grid" id="media-grid"></div>
     </div>
   </section>
 
@@ -390,7 +412,7 @@ dialog::backdrop{background:#0c1526b8}
               <div class="field"><label for="ff-lift">איזו הרמה?</label><select id="ff-lift" name="lift"><option>הנפה</option><option>קלין</option><option>דחיקה (ג׳רק)</option><option>clean and jerk</option></select></div>
             </div>
             <div class="field"><label for="ff-issue">מה מרגיש לכם לא נכון? <span class="opt">(לא חובה)</span></label><input id="ff-issue" name="issue" placeholder="למשל: המוט בורח קדימה"></div>
-            <a class="btn btn-blue" href="https://wa.me/972587372252" data-send><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>המשך לשליחת הסרטון</a>
+            <a class="btn btn-blue" href="https://wa.me/972587372252" data-send><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-label>המשך לשליחת הסרטון</span></a>
             <p class="err" role="alert" hidden>יש למלא את השדות המסומנים באדום.</p>
             <p class="hint">ייפתח וואטסאפ עם הפרטים שלכם. צרפו את הסרטון לאותה הודעה.</p>
           </form>
@@ -416,7 +438,7 @@ dialog::backdrop{background:#0c1526b8}
 
       <div class="founders">
         <div>
-          <h3>מקומות מייסדים: 5 מתאמנים ראשונים</h3>
+          <h3>מקומות: 5 מתאמנים ראשונים</h3>
           <p>חודש ראשון ב־₪50 בכל מסלול. בתמורה: אישור להשתמש בסרטונים שלכם ומשוב כנה בסוף החודש.</p>
         </div>
         <button class="btn btn-ink" type="button" data-signup="general" data-founder="1">לשריון מקום מייסד</button>
@@ -475,7 +497,7 @@ dialog::backdrop{background:#0c1526b8}
             </tbody>
           </table>
         </div>
-        <p class="fine">מחיר המייסדים לחמשת המצטרפים הראשונים, לחודש הראשון בלבד. ההרשמה דרך האתר, והאישור והתשלום בוואטסאפ. פירוט היקף השירות וזמינות ההצטרפות יימסרו לפני תחילת הליווי.</p>
+        <p class="fine">מחיר  לחמשת המצטרפים הראשונים, לחודש הראשון בלבד. ההרשמה דרך האתר, והאישור והתשלום בוואטסאפ. פירוט היקף השירות וזמינות ההצטרפות יימסרו לפני תחילת הליווי.</p>
       </div>
     </div>
   </section>
@@ -531,7 +553,7 @@ dialog::backdrop{background:#0c1526b8}
             <div class="field"><label for="cf-type">מה מעניין אתכם?</label><select id="cf-type" name="type"><option>סדנה ראשונה (ללא עלות)</option><option>שיעור קבוע</option><option>עוד לא בטוח, רוצה לדבר</option></select></div>
             <div class="field"><label for="cf-date">תאריך מועדף</label><input id="cf-date" name="date" type="date"></div>
           </div>
-          <a class="btn btn-wa" href="https://wa.me/972587372252" data-send><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>שליחת הבקשה בוואטסאפ</a>
+          <a class="btn btn-wa" href="https://wa.me/972587372252" data-send><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-label>שליחת הבקשה בוואטסאפ</span></a>
           <p class="err" role="alert" hidden>יש למלא את השדות המסומנים באדום.</p>
           <p class="hint" id="cf-cal-wrap" hidden>מעדיפים לבחור מועד לבד? <a id="cf-cal" href="#" target="_blank" rel="noopener">ליומן הפנוי שלי</a></p>
         </form>
@@ -547,7 +569,7 @@ dialog::backdrop{background:#0c1526b8}
         <details><summary>איך עובד המשוב על הסרטונים?</summary><p>מצלמים את ההרמות באימון ושולחים בוואטסאפ. בתוכנית הכללית אפשר לשלוח עד 2 סרטונים מכל אימון, עד 5 אימונים בשבוע. בליווי האישי מקבלים ניתוח ומשוב מכל אימון.</p></details>
         <details><summary>תוך כמה זמן אקבל תשובה?</summary><p>בתוכנית הכללית: עד 48 שעות בימי עבודה. בליווי האישי המלא: עד 24 שעות בימי עבודה.</p></details>
         <details><summary>מה ההבדל בין שני המסלולים?</summary><p>בתוכנית הכללית מתאמנים לפי תוכנית משותפת עם ייעוץ אישי. בליווי המלא התוכנית נבנית בשבילכם, מתעדכנת כל שבוע, וכוללת שיחת היכרות ושיחת מעקב חודשית.</p></details>
-        <details><summary>מה זה מקומות מייסדים?</summary><p>חמשת המתאמנים הראשונים מקבלים את החודש הראשון ב־₪50 בכל מסלול. בתמורה הם מאשרים לי להשתמש בסרטונים שלהם ונותנים משוב כנה בסוף החודש. מהחודש השני המחיר רגיל: ₪149 לתוכנית הכללית ו־₪600 לליווי האישי המלא.</p></details>
+        <details><summary>מה מקבלים 5 המצטרפים הראשונים ?</summary><p>חמשת המתאמנים הראשונים מקבלים את החודש הראשון ב־₪50 בכל מסלול. בתמורה הם מאשרים לי להשתמש בסרטונים שלהם ונותנים משוב כנה בסוף החודש. מהחודש השני המחיר רגיל: ₪149 לתוכנית הכללית ו־₪600 לליווי האישי המלא.</p></details>
         <details><summary>הניתוח החינמי מחייב אותי להירשם?</summary><p>לא. שולחים סרטון אחד ומקבלים תיקונים. אם תרצו להמשיך, נדבר על המסלול שמתאים לכם.</p></details>
         <details><summary>איך נרשמים ומשלמים?</summary><p>לוחצים על "להרשמה" במסלול שבחרתם וממלאים כמה פרטים. ההרשמה נשלחת אליי בוואטסאפ, ומשם ממשיכים לתשלום. לפני תחילת הליווי תקבלו פירוט של היקף השירות.</p></details>
       </div>
@@ -559,8 +581,8 @@ dialog::backdrop{background:#0c1526b8}
       <h2>יש שאלה?<br>דברו איתי.</h2>
       <p>מתאמנים ובעלי מועדונים, אפשר לפנות אליי ישירות.</p>
       <div class="hero-actions">
-        <a class="btn btn-wa" href="https://wa.me/972587372252?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%92%D7%99%D7%91%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>וואטסאפ <span dir="ltr">058-737-2252</span></a>
-        <a class="btn btn-line" href="https://www.instagram.com/sagiv_eaton/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span dir="ltr">@sagiv_eaton</span></a>
+        <a class="btn btn-wa" href="https://wa.me/972587372252?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%92%D7%99%D7%91%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-whatsapp-label>וואטסאפ</span> <span dir="ltr" data-phone>058-737-2252</span></a>
+        <a class="btn btn-line" data-instagram-link href="https://www.instagram.com/sagiv_eaton/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span dir="ltr" data-instagram-label>@sagiv_eaton</span></a>
       </div>
     </div>
   </section>
@@ -585,7 +607,7 @@ dialog::backdrop{background:#0c1526b8}
         <label class="opt-card"><input type="radio" name="track" value="general" checked><span><b>תוכנית כללית וייעוץ אישי</b><small>₪149 לחודש</small></span></label>
         <label class="opt-card"><input type="radio" name="track" value="full"><span><b>ליווי אישי מלא</b><small>₪600 לחודש</small></span></label>
       </fieldset>
-      <label class="check"><input type="checkbox" name="founder" id="su-founder"> <span>אני רוצה מקום מייסד: חודש ראשון ב־₪50</span></label>
+      <label class="check"><input type="checkbox" name="founder" id="su-founder"> <span>אני רוצה חודש ראשון ב־₪50</span></label>
       <div class="field"><label for="su-name">שם מלא</label><input id="su-name" name="name" autocomplete="name" required></div>
       <div class="row2">
         <div class="field"><label for="su-exp">ניסיון בהרמת משקולות</label><select id="su-exp" name="exp"><option>מתחיל/ה</option><option>עד שנה</option><option>שנה עד 3 שנים</option><option>יותר מ־3 שנים</option></select></div>
@@ -608,16 +630,20 @@ dialog::backdrop{background:#0c1526b8}
 
 <div class="dock" id="dock"><a class="btn" href="#free"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>ניתוח סרטון חינם</a></div>
 
+<script src="site-content.js"></script>
 <script>
-/* ============ הגדרות: לעדכן כאן ============
-   pay: קישורי תשלום (Morning, Grow, PayBox וכו'). ריק = התשלום ממשיך בוואטסאפ.
-   calendar: קישור ליומן קביעת פגישות (Google Calendar, Calendly). ריק = לא מוצג. */
-var CONFIG = {
-  phone: '972587372252',
-  pay: { general: '', full: '', founder: '' },
-  calendar: ''
-};
-/* ========================================= */
+function bootSite(siteContent){
+  if(siteContent && window.applySiteContent)window.applySiteContent(siteContent);
+  var settings=siteContent&&siteContent.settings?siteContent.settings:{};
+  var CONFIG = {
+    phone: settings.phone || '972587372252',
+    pay: {
+      general: settings.generalPaymentUrl || '',
+      full: settings.fullPaymentUrl || '',
+      founder: settings.founderPaymentUrl || ''
+    },
+    calendar: settings.calendarUrl || ''
+  };
 (function(){
   document.documentElement.classList.add('js');
   var wa=function(lines){return 'https://wa.me/'+CONFIG.phone+'?text='+encodeURIComponent(lines.filter(Boolean).join('\n'))};
@@ -649,6 +675,11 @@ var CONFIG = {
 
   var dlg=document.getElementById('signup'),sf=document.getElementById('su-form'),done=document.getElementById('su-done'),title=document.getElementById('su-title');
   var names={general:'תוכנית כללית וייעוץ אישי (₪149 לחודש)',full:'ליווי אישי מלא (₪600 לחודש)'};
+  if(siteContent&&siteContent.programs&&siteContent.programs.plans){
+    siteContent.programs.plans.forEach(function(plan){
+      if(plan.id==='general'||plan.id==='full')names[plan.id]=plan.title+' ('+plan.price+' '+plan.period+')';
+    });
+  }
   var closeDlg=function(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
   var buildSignup=function(f){
     var t=f.querySelector('input[name=track]:checked').value,fo=document.getElementById('su-founder').checked;
@@ -661,13 +692,15 @@ var CONFIG = {
     pb.hidden=!pay;document.getElementById('su-pay-wrap').hidden=!pay;document.getElementById('su-nopay').hidden=!!pay;if(pay)pb.href=pay;
     sf.hidden=true;done.hidden=false;title.textContent='ההרשמה נשלחה';
   });
-  document.querySelectorAll('[data-signup]').forEach(function(b){b.addEventListener('click',function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-signup]');
+    if(!b)return;
     sf.hidden=false;done.hidden=true;title.textContent='הרשמה';sf.querySelector('.err').hidden=true;
     sf.querySelector('input[value="'+b.getAttribute('data-signup')+'"]').checked=true;
     document.getElementById('su-founder').checked=b.hasAttribute('data-founder');
     sf.dispatchEvent(new Event('change'));
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
-  })});
+  });
   document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeDlg)});
   dlg&&dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
 
@@ -688,6 +721,8 @@ var CONFIG = {
     new IntersectionObserver(function(e){contactIn=e[0].isIntersecting;upd()}).observe(contact);
   }
 })();
+}
+if(window.siteContentReady)window.siteContentReady.then(bootSite);else bootSite(null);
 </script>
 </body>
 </html>
